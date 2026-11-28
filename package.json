@@ -1,0 +1,1 @@
+{"description":"名前を入力すると今日の診断結果が出る、ブラウザ完結の診断メーカー。","name":"shindanya","private":true,"scripts":{"check":"node --check app.js && node --check sw.js && node --check tests/shindan.test.js","test":"node --test tests/*.test.js"},"version":"1.0.0"}
