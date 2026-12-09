@@ -76,7 +76,7 @@ test("THEMES has 6 themes in the fixed order with fixed labels and questions", (
       ["station", "駅", "あなたを駅に例えると"],
       ["food", "食べ物", "あなたを食べ物に例えると"],
       ["rpg", "RPGジョブ", "あなたのRPGジョブは"],
-    ]
+    ],
   );
 });
 
@@ -96,14 +96,8 @@ test("each theme has exactly 8 results (48 in total) with unique titles", () => 
 });
 
 test("THEMES content is byte-identical to the previous implementation (canonical hash)", () => {
-  const hash = crypto
-    .createHash("sha256")
-    .update(JSON.stringify(THEMES))
-    .digest("hex");
-  assert.equal(
-    hash,
-    "6325085220ede6585f630f18997eec7904c0e059f1d00cd0813a7f8835d1de70"
-  );
+  const hash = crypto.createHash("sha256").update(JSON.stringify(THEMES)).digest("hex");
+  assert.equal(hash, "6325085220ede6585f630f18997eec7904c0e059f1d00cd0813a7f8835d1de70");
 });
 
 // ------------------------------------------
@@ -335,13 +329,13 @@ test("share text and URL follow the fixed format", () => {
   const result = theme.results[0];
   assert.equal(
     buildShareText("まぶ", theme, result),
-    "まぶさんを天気に例えると「快晴」でした！ #診断メーカー"
+    "まぶさんを天気に例えると「快晴」でした！ #診断メーカー",
   );
   const url = buildShareUrl("まぶ", theme, result);
   assert.ok(url.startsWith("https://twitter.com/intent/tweet?text="));
   assert.equal(
     decodeURIComponent(url.slice("https://twitter.com/intent/tweet?text=".length)),
-    "まぶさんを天気に例えると「快晴」でした！ #診断メーカー"
+    "まぶさんを天気に例えると「快晴」でした！ #診断メーカー",
   );
 });
 
