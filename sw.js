@@ -1,4 +1,4 @@
-const CACHE_NAME = "shindanya-v1";
+const CACHE_NAME = "shindanya-v2";
 const ASSETS = [
   "./",
   "./index.html",
@@ -9,7 +9,7 @@ const ASSETS = [
   "./icons/icon-512.png",
 ];
 
-// 📦 インストール時に中核ファイルをキャッシュする
+//  インストール時に中核ファイルをキャッシュする
 self.addEventListener("install", (event) => {
   event.waitUntil(
     caches.open(CACHE_NAME).then((cache) => cache.addAll(ASSETS))
@@ -17,7 +17,7 @@ self.addEventListener("install", (event) => {
   self.skipWaiting();
 });
 
-// 🧹 古いキャッシュを削除して有効化する
+//  古いキャッシュを削除して有効化する
 self.addEventListener("activate", (event) => {
   event.waitUntil(
     caches
@@ -31,7 +31,7 @@ self.addEventListener("activate", (event) => {
   self.clients.claim();
 });
 
-// 🌐 キャッシュを返しつつ裏でネットワークから更新する（stale-while-revalidate）
+//  キャッシュを返しつつ裏でネットワークから更新する（stale-while-revalidate）
 self.addEventListener("fetch", (event) => {
   const url = new URL(event.request.url);
   if (event.request.method !== "GET" || url.origin !== self.location.origin) {

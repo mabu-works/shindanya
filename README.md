@@ -4,7 +4,7 @@
 
 | 項目 | 内容 |
 |---|---|
-| バージョン | 1.0.0 |
+| バージョン | 2.0.0 |
 | 状態 | 公開中 |
 | 稼働先 | [shindanya.vercel.app](https://shindanya.vercel.app) |
 | 実装 | 素の HTML / CSS / JavaScript（ビルド不要の静的サイト）＋ Windows 版（.NET 8 / WinForms） |
@@ -50,7 +50,7 @@
 - ビルド不要の静的サイト（素のHTML/CSS/JavaScript、外部リソース不使用）。
 - 決定的乱数：FNV-1aハッシュ＋mulberry32。シードは `名前|日付（YYYY-MM-DD）|テーマID` で、テーマごとに8件の結果から1件を選びます。
 - 結果カードはCanvas（1200×630）に描画し、PNGとしてダウンロードします。ファイル名は `shindan-<テーマID>-<日付>.png` です。
-- Service Worker（`sw.js`）：同一オリジンのGETをキャッシュ（キャッシュ名 `shindanya-v1`、stale-while-revalidate方式）。
+- Service Worker（`sw.js`）：同一オリジンのGETをキャッシュ（キャッシュ名 `shindanya-v2`、stale-while-revalidate方式）。
 - テーマ（ダーク／ライト）は右上のボタンで切り替えでき、選択はlocalStorage（`shindanya-theme`）に保存されます。未保存時の既定はダークです。
 
 ## 🧪 テスト
